@@ -1,5 +1,4 @@
 class Flash {
-
   static _messages = null;
 
   static setMessage(type, message) {
@@ -13,7 +12,7 @@ class Flash {
     return this._messages;
   }
 
-  static clearMessages(){
+  static clearMessages() {
     //sets the messages object back to null like at the top of this file
     this._messages = null;
   }
