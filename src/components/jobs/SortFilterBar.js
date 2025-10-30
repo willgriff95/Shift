@@ -1,12 +1,18 @@
-import React from 'react';
+import React from "react";
 
 const SortFilterBar = ({ handleChange, data }) => {
-  return(
+  return (
     <div>
-      {!data.searchBar &&
-        <input className="input input2" placeholder="Search for people, jobs, companies and more..." name="search" onChange={handleChange} value={data.search}/>
-      }
-      <hr className="indexhr"/>
+      {!data.searchBar && (
+        <input
+          className="input input2"
+          placeholder="Search for people, jobs, companies and more..."
+          name="search"
+          onChange={handleChange}
+          value={data.search}
+        />
+      )}
+      <hr className="indexhr" />
     </div>
   );
 };

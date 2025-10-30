@@ -1,9 +1,8 @@
 /* global google */
-import React from 'react';
-import _ from 'lodash';
+import React from "react";
+import _ from "lodash";
 
 class Map extends React.Component {
-
   constructor() {
     super();
     this.markers = [];
@@ -14,107 +13,107 @@ class Map extends React.Component {
       center: this.props.center,
       zoom: 14,
       scrollwheel: true,
-      gestureHandling: 'cooperative',
+      gestureHandling: "cooperative",
       zoomControl: true,
       disableDefaultUI: true,
       styles: [
         {
-          'featureType': 'administrative',
-          'elementType': 'labels.text.fill',
-          'stylers': [
+          featureType: "administrative",
+          elementType: "labels.text.fill",
+          stylers: [
             {
-              'color': '#d7d7d7'
+              color: "#d7d7d7",
             },
             {
-              'visibility': 'simplified'
-            }
-          ]
+              visibility: "simplified",
+            },
+          ],
         },
         {
-          'featureType': 'landscape',
-          'elementType': 'all',
-          'stylers': [
+          featureType: "landscape",
+          elementType: "all",
+          stylers: [
             {
-              'color': '#f8f8f8'
+              color: "#f8f8f8",
             },
             {
-              'visibility': 'on'
-            }
-          ]
+              visibility: "on",
+            },
+          ],
         },
         {
-          'featureType': 'poi',
-          'elementType': 'all',
-          'stylers': [
+          featureType: "poi",
+          elementType: "all",
+          stylers: [
             {
-              'visibility': 'off'
-            }
-          ]
+              visibility: "off",
+            },
+          ],
         },
         {
-          'featureType': 'road',
-          'elementType': 'all',
-          'stylers': [
+          featureType: "road",
+          elementType: "all",
+          stylers: [
             {
-              'saturation': -100
+              saturation: -100,
             },
             {
-              'lightness': 45
-            }
-          ]
+              lightness: 45,
+            },
+          ],
         },
         {
-          'featureType': 'road.highway',
-          'elementType': 'all',
-          'stylers': [
+          featureType: "road.highway",
+          elementType: "all",
+          stylers: [
             {
-              'visibility': 'simplified'
-            }
-          ]
+              visibility: "simplified",
+            },
+          ],
         },
         {
-          'featureType': 'road.arterial',
-          'elementType': 'labels.icon',
-          'stylers': [
+          featureType: "road.arterial",
+          elementType: "labels.icon",
+          stylers: [
             {
-              'visibility': 'off'
-            }
-          ]
+              visibility: "off",
+            },
+          ],
         },
         {
-          'featureType': 'transit',
-          'elementType': 'all',
-          'stylers': [
+          featureType: "transit",
+          elementType: "all",
+          stylers: [
             {
-              'visibility': 'off'
+              visibility: "off",
             },
             {
-              'hue': '#ff0000'
-            }
-          ]
+              hue: "#ff0000",
+            },
+          ],
         },
         {
-          'featureType': 'water',
-          'elementType': 'all',
-          'stylers': [
+          featureType: "water",
+          elementType: "all",
+          stylers: [
             {
-              'color': '#ffffff'
+              color: "#ffffff",
             },
             {
-              'visibility': 'on'
-            }
-          ]
+              visibility: "on",
+            },
+          ],
         },
         {
-          'featureType': 'water',
-          'elementType': 'labels.text.fill',
-          'stylers': [
+          featureType: "water",
+          elementType: "labels.text.fill",
+          stylers: [
             {
-              'hue': '#ff0000'
-            }
-          ]
-        }
-      ]
+              hue: "#ff0000",
+            },
+          ],
+        },
+      ],
     });
 
     this.marker = new google.maps.Marker({
@@ -122,12 +121,12 @@ class Map extends React.Component {
       map: this.map,
       icon: {
         path: google.maps.SymbolPath.CIRCLE,
-        fillColor: '#3399FF',
+        fillColor: "#3399FF",
         fillOpacity: 1,
         scale: 7,
-        strokeColor: 'white',
-        strokeWeight: 3
-      }
+        strokeColor: "white",
+        strokeWeight: 3,
+      },
     });
     this.generateMarkers();
 
@@ -136,28 +135,26 @@ class Map extends React.Component {
     //     <a>hello</a>
     //   );
     // });
-
   }
 
   generateMarkers = () => {
-    if(!this.props.markers) return false;
-    this.markers.forEach(marker => marker.setMap(null));
-    this.markers = this.props.markers.map(marker => {
+    if (!this.props.markers) return false;
+    this.markers.forEach((marker) => marker.setMap(null));
+    this.markers = this.props.markers.map((marker) => {
       return new google.maps.Marker({
         position: marker.location,
         map: this.map,
         icon: {
           path: google.maps.SymbolPath.CIRCLE,
-          fillColor: '#3399FF',
+          fillColor: "#3399FF",
           fillOpacity: 1,
           scale: 7,
-          strokeColor: 'white',
-          strokeWeight: 3
-        }
+          strokeColor: "white",
+          strokeWeight: 3,
+        },
       });
     });
-  }
-
+  };
 
   // This life cycle hook is quite crazy.
   // componentWillReceiveProps(newProps) {
@@ -171,7 +168,7 @@ class Map extends React.Component {
   }
 
   componentWillUnmount() {
-    this.markers.forEach(marker => marker.setMap(null));
+    this.markers.forEach((marker) => marker.setMap(null));
     this.markers = null;
     this.marker.setMap(null);
     this.marker = null;
@@ -179,10 +176,12 @@ class Map extends React.Component {
   }
 
   render() {
-    const className = this.props.className ? this.props.className + ' map' : 'map';
+    const className = this.props.className
+      ? this.props.className + " map"
+      : "map";
     return (
       //  `ref` gives a reference for React to be able to get a DOM element. It takes a callback function that is called once the div has been rendered to the page. `el` is the actual element that JSX creates - in the real DOM. (TBH it's probably really got using `document.getElementById()` behind the scenes anyway.)
-      <div className={className} ref={el => this.mapDiv = el}></div>
+      <div className={className} ref={(el) => (this.mapDiv = el)}></div>
     );
   }
 }
